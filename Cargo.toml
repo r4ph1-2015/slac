@@ -3,7 +3,7 @@ name = "slac"
 version = "1.0.0"
 edition = "2024"
 description = "Simply Lossless Audio Compression — a byte-preserving file container and compressor"
-license = "GPL-3.0-or-later"
+license = "AGPL-3.0-or-later"
 repository = "https://github.com/r4ph1-2015/slac"
 readme = "README.md"
 
@@ -13,5 +13,3 @@ clap = { version = "4", features = ["derive"] }
 sha2 = "0.10"
 zstd = "0.14"
 
-[dev-dependencies]
-tempfile = "3"
