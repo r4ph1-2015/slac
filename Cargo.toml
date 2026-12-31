@@ -1,8 +1,8 @@
 [package]
 name = "slac"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
-description = "Simply Lossless Audio Compression — a byte-preserving file container and compressor"
+description = "Simply Lossless Audio Compression — native byte-preserving lossless compressor"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/r4ph1-2015/slac"
 readme = "README.md"

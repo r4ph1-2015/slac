@@ -14,7 +14,7 @@ enum Commands {
         input: PathBuf,
         /// Output archive path (defaults to INPUT.slac).
         #[arg(short, long)] output: Option<PathBuf>,
-        /// Zstandard compression level (1–22; default 22 prioritizes size over speed).
+        /// Native SLAC dictionary search effort (1–22; higher may improve compression).
         #[arg(short, long, default_value_t = 22, value_parser = clap::value_parser!(i32).range(1..=22))]
         level: i32,
     },
@@ -66,7 +66,7 @@ fn main() -> Result<()> {
         Commands::Inspect { input } => {
             let archive = fs::read(&input).with_context(|| format!("could not read {}", input.display()))?;
             let info = slac::inspect_archive(&archive)?;
-            println!("SLAC format: 1.0");
+            println!("SLAC format: 1.{}", if info.method == "legacy zstandard" { 0 } else { info.format_minor });
             println!("Original filename: {}", info.filename);
             println!("Original size: {} bytes", info.original_size);
             println!("Payload size: {} bytes", info.stored_size);
