@@ -66,7 +66,7 @@ fn main() -> Result<()> {
         Commands::Inspect { input } => {
             let archive = fs::read(&input).with_context(|| format!("could not read {}", input.display()))?;
             let info = slac::inspect_archive(&archive)?;
-            println!("SLAC format: 1.{}", if info.method == "legacy zstandard" { 0 } else { 1 });
+            println!("SLAC format: 1.{}", if info.method == "legacy zstandard" { 0 } else { info.format_minor });
             println!("Original filename: {}", info.filename);
             println!("Original size: {} bytes", info.original_size);
             println!("Payload size: {} bytes", info.stored_size);
