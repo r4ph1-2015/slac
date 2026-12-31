@@ -30,6 +30,7 @@ pub fn compress_bytes(input: &[u8], filename: &str, level: i32) -> Result<Vec<u8
     let name = filename.as_bytes();
     ensure!(!name.is_empty(), "filename cannot be empty");
     ensure!(name.len() <= MAX_FILENAME_BYTES, "filename is too long");
+    ensure!(!filename.contains('/') && !filename.contains('\\') && filename != "." && filename != ".." && !filename.as_bytes().contains(&0), "filename must be a safe basename");
     let compressed = zstd::stream::encode_all(Cursor::new(input), level)
         .context("Zstandard compression failed")?;
     let (method, payload) = if compressed.len() < input.len() {
@@ -65,6 +66,7 @@ fn parse_header(archive: &[u8]) -> Result<(ArchiveInfo, u8, usize, [u8; 32])> {
     ensure!(payload_offset <= archive.len(), "truncated SLAC filename");
     let filename = std::str::from_utf8(&archive[FIXED_HEADER_LEN..payload_offset])
         .context("SLAC filename is not valid UTF-8")?.to_owned();
+    ensure!(!filename.contains('/') && !filename.contains('\\') && filename != "." && filename != ".." && !filename.as_bytes().contains(&0), "archive filename is not a safe basename");
     let info = ArchiveInfo {
         filename, original_size, stored_size: (archive.len() - payload_offset) as u64,
         method: if method == METHOD_RAW { "raw" } else { "zstandard" },
