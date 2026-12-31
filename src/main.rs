@@ -14,8 +14,8 @@ enum Commands {
         input: PathBuf,
         /// Output archive path (defaults to INPUT.slac).
         #[arg(short, long)] output: Option<PathBuf>,
-        /// Zstandard compression level (1–22).
-        #[arg(short, long, default_value_t = 9, value_parser = clap::value_parser!(i32).range(1..=22))]
+        /// Zstandard compression level (1–22; default 22 prioritizes size over speed).
+        #[arg(short, long, default_value_t = 22, value_parser = clap::value_parser!(i32).range(1..=22))]
         level: i32,
     },
     /// Restore the exact original bytes from a .slac archive.
